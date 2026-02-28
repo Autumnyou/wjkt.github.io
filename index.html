@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维景空探 - 智能探测无人机参数对比与性能排名平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-satellite"></i>
+                <span>维景空探</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">首页</a></li>
+                <li><a href="#compare" class="nav-link">参数对比</a></li>
+                <li><a href="ranking.html" class="nav-link">性能排行</a></li>
+                <li><a href="#services" class="nav-link">专业服务</a></li>
+                <li><a href="#about" class="nav-link">关于我们</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主页英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">维景空探</h1>
+                <h2 class="hero-subtitle">机关国企AI智能化空间设备专业选择平台</h2>
+                <p class="hero-description">
+                    专为机关事业单位和国有企业量身定制，提供权威的AI智能化空间设备解决方案。
+                    依托先进的人工智能技术，为空间探测、环境监测、资源管理等关键应用场景
+                    提供专业、可靠、高效的设备选择与技术支持服务。
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('compare')">
+                        <i class="fas fa-chart-line"></i> 开始对比
+                    </button>
+                    <button class="btn-secondary" onclick="window.location.href='ranking.html'">
+                        <i class="fas fa-trophy"></i> 查看排行
+                    </button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="drone-animation">
+                    <i class="fas fa-drone"></i>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="grid-lines"></div>
+            <div class="particles"></div>
+        </div>
+    </section>
+
+    <!-- 无人机参数对比区域 -->
+    <section id="compare" class="section">
+        <div class="container">
+            <h2 class="section-title">无人机参数对比</h2>
+            <div class="compare-tools">
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="droneSearch" placeholder="搜索无人机型号...">
+                    </div>
+                    <div class="filter-options">
+                        <select id="categoryFilter">
+                            <option value="all">所有类别</option>
+                            <option value="industrial">工业级</option>
+                            <option value="consumer">消费级</option>
+                            <option value="military">军用级</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="compare-container">
+                    <div class="drone-selection">
+                        <div class="selection-card" id="selection1">
+                            <div class="selection-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>选择无人机1</span>
+                            </div>
+                        </div>
+                        <div class="selection-card" id="selection2">
+                            <div class="selection-placeholder">
+                                <i class="fas fa-plus"></i>
+                                <span>选择无人机2</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="comparison-results" id="comparisonResults">
+                        <div class="no-selection">
+                            <i class="fas fa-exchange-alt"></i>
+                            <p>请选择两架无人机进行对比</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 性能排行榜区域 -->
+    <section id="ranking" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">智能设备性能排行榜</h2>
+            <div class="ranking-controls">
+                <div class="ranking-tabs">
+                    <button class="tab-btn active" data-category="overall">综合排名</button>
+                    <button class="tab-btn" data-category="endurance">续航能力</button>
+                    <button class="tab-btn" data-category="precision">探测精度</button>
+                    <button class="tab-btn" data-category="openSource">开源程度</button>
+                </div>
+            </div>
+            
+            <div class="ranking-list" id="rankingList">
+                <!-- 排行榜内容将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 专业服务展示区 -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">专业服务</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>智能空间探测方案设计</h3>
+                    <p>提供专业的空间探测方案定制服务，包括地形测绘、环境监测、资源勘探等全方位解决方案</p>
+                    <ul>
+                        <li>定制化探测方案</li>
+                        <li>多传感器集成</li>
+                        <li>数据分析处理</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>运维解决方案</h3>
+                    <p>全面的设备维护和技术支持服务，确保无人机系统稳定运行，提供7×24小时技术支持</p>
+                    <ul>
+                        <li>设备维护保养</li>
+                        <li>故障诊断修复</li>
+                        <li>技术培训支持</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>代理业务</h3>
+                    <p>代理国内外知名无人机品牌，提供产品采购、渠道建设、市场推广等全方位代理服务</p>
+                    <ul>
+                        <li>品牌代理合作</li>
+                        <li>渠道开发管理</li>
+                        <li>市场推广支持</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>维景空探</h3>
+                    <p>专业的无人机参数对比与性能分析平台</p>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> somgao@outlook.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="#home">首页</a>
+                    <a href="#compare">参数对比</a>
+                    <a href="ranking.html">性能排行</a>
+                    <a href="#services">专业服务</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 维景空探. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

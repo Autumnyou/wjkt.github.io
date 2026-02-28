@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维景空探 - 智能设备性能排行榜</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-satellite"></i>
+                <span>维景空探</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">首页</a></li>
+                <li><a href="index.html#compare" class="nav-link">参数对比</a></li>
+                <li><a href="ranking.html" class="nav-link active">性能排行</a></li>
+                <li><a href="index.html#services" class="nav-link">专业服务</a></li>
+                <li><a href="index.html#about" class="nav-link">关于我们</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 排行页面英雄区域 -->
+    <section class="hero ranking-hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">智能设备性能排行榜</h1>
+                <h2 class="hero-subtitle">权威测评，专业排名，为机关国企提供最优选择</h2>
+                <p class="hero-description">
+                    基于全面的技术参数和实际应用验证，我们为每一款AI智能化空间设备提供专业评分。
+                    帮助机关事业单位和国有企业快速筛选最适合的探测设备，提高决策效率。
+                </p>
+            </div>
+            <div class="hero-visual">
+                <div class="ranking-icon">
+                    <i class="fas fa-trophy"></i>
+                    <div class="ranking-badge">TOP 10</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="grid-lines"></div>
+            <div class="particles"></div>
+        </div>
+    </section>
+
+    <!-- 排行榜主体区域 -->
+    <section class="section ranking-main">
+        <div class="container">
+            <!-- 搜索和筛选区域 -->
+            <div class="ranking-controls">
+                <div class="search-box ranking-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="rankingSearch" placeholder="搜索无人机型号或厂商...">
+                </div>
+                <div class="ranking-filters">
+                    <select id="rankingCategory">
+                        <option value="all">所有类别</option>
+                        <option value="industrial">工业级</option>
+                        <option value="consumer">消费级</option>
+                        <option value="military">军用级</option>
+                    </select>
+                    <select id="rankingSort">
+                        <option value="overall">综合排名</option>
+                        <option value="endurance">续航能力</option>
+                        <option value="precision">探测精度</option>
+                        <option value="openSource">开源程度</option>
+                        <option value="rating">专业评分</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 排行榜标签页 -->
+            <div class="ranking-tabs-container">
+                <div class="ranking-tabs">
+                    <button class="tab-btn active" data-category="overall">
+                        <i class="fas fa-star"></i> 综合排名
+                    </button>
+                    <button class="tab-btn" data-category="endurance">
+                        <i class="fas fa-battery-full"></i> 续航能力
+                    </button>
+                    <button class="tab-btn" data-category="precision">
+                        <i class="fas fa-bullseye"></i> 探测精度
+                    </button>
+                    <button class="tab-btn" data-category="openSource">
+                        <i class="fas fa-code"></i> 开源程度
+                    </button>
+                </div>
+            </div>
+
+            <!-- 排行榜列表 -->
+            <div class="ranking-list-container">
+                <div class="ranking-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalDrones">10</span>
+                        <span class="stat-label">设备总数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="avgRating">8.4</span>
+                        <span class="stat-label">平均评分</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="topScore">9.0</span>
+                        <span class="stat-label">最高评分</span>
+                    </div>
+                </div>
+
+                <div class="ranking-list" id="rankingList">
+                    <!-- 排行榜内容将通过JavaScript动态生成 -->
+                </div>
+
+                <!-- 排行榜图例 -->
+                <div class="ranking-legend">
+                    <div class="legend-item">
+                        <span class="legend-color gold"></span>
+                        <span>金牌设备 (9.0+)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color silver"></span>
+                        <span>银牌设备 (8.0-8.9)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color bronze"></span>
+                        <span>铜牌设备 (7.0-7.9)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color standard"></span>
+                        <span>标准设备 (7.0以下)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 性能分析图表区域 -->
+    <section class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">性能分析图表</h2>
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="performanceChart"></canvas>
+                    <p class="chart-description">各类型设备性能分布对比</p>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="techChart"></canvas>
+                    <p class="chart-description">技术指标雷达图分析</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>维景空探</h3>
+                    <p>专业的无人机参数对比与性能分析平台</p>
+                </div>
+                <div class="footer-section">
+                    <h4>联系我们</h4>
+                    <p><i class="fas fa-phone"></i> 400-123-4567</p>
+                    <p><i class="fas fa-envelope"></i> somgao@outlook.com</p>
+                </div>
+                <div class="footer-section">
+                    <h4>快速链接</h4>
+                    <a href="index.html">首页</a>
+                    <a href="index.html#compare">参数对比</a>
+                    <a href="ranking.html">性能排行</a>
+                    <a href="index.html#services">专业服务</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 维景空探. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/ranking.js"></script>
+</body>
+</html>
